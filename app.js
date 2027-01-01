@@ -28,15 +28,18 @@ function card(a) {
     b.setAttribute('aria-pressed', n === rating);
     return b;
   }));
+  // Saved on every keystroke, without a re-render so the keyboard stays open.
+  const notes = mine && h('textarea', { className: 'notes', rows: 2, value: mine.notes || '', placeholder: 'Notes', ariaLabel: `Notes on ${a.title}`,
+    oninput: (e) => { mine.notes = e.target.value; localStorage.setItem('albums', JSON.stringify(albums)); } });
   const toggle = mine
     ? h('button', { textContent: 'Remove', onclick: () => {
-        if (rating && !confirm(`Remove ${a.title} and its rating?`)) return;
+        if ((rating || mine.notes) && !confirm(`Remove ${a.title} and its rating and notes?`)) return;
         delete albums[a.id]; persist(); } })
     : h('button', { textContent: 'Listen later', onclick: () => { albums[a.id] = { ...a, added: new Date().toISOString() }; persist(); } });
   return h('article', { className: 'album' },
     a.img ? h('img', { src: a.img, alt: '', loading: 'lazy' }) : h('div', { className: 'noart' }),
     h('div', {}, h('strong', { textContent: a.title }), h('span', { textContent: [a.artist, a.year].filter(Boolean).join(' · ') }),
-      stars,
+      notes, stars,
       h('div', { className: 'actions' },
         h('a', { className: 'btn', href: 'https://open.spotify.com/album/' + encodeURIComponent(a.id), target: '_blank', rel: 'noopener', textContent: 'Open in Spotify' }),
         toggle)));
