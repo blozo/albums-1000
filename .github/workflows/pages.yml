@@ -1,0 +1,30 @@
+name: Publish
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read MopsNews feed
+        # A failed daily run leaves the last published version up; a push still publishes.
+        continue-on-error: ${{ github.event_name != 'schedule' }}
+        run: node scripts/editions.mjs
+      - run: mkdir site && cp *.html *.css *.js *.svg *.json *.webmanifest site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

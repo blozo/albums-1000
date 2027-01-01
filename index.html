@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14211d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<title>1,000 Albums</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><span id="count">0</span> <small>of 1,000 albums</small></h1>
+  <progress id="bar" max="1000" value="0" aria-label="Albums listened to"></progress>
+</header>
+<nav aria-label="Sections">
+  <button data-tab="new">New</button>
+  <button data-tab="search">Search</button>
+  <button data-tab="queue">To listen</button>
+  <button data-tab="done">Rated</button>
+  <button data-tab="settings">Settings</button>
+</nav>
+<p id="msg" role="status" hidden></p>
+<main id="main"></main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
